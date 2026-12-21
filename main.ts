@@ -16,12 +16,19 @@ import { buildDossier, DossierError, type DossierCaps } from './vendor/makefun-g
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
+if (!existsSync(join(here, 'game', 'index.html'))) {
+  console.error('Coral Dusk Run: game/index.html is missing beside main.ts');
+  process.exit(1);
+}
+
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
-if (existsSync(join(here, 'screenshots'))) {
-  cpSync(join(here, 'screenshots'), join(out, 'screenshots'), { recursive: true });
+if (!existsSync(join(here, 'screenshots'))) {
+  console.error('Coral Dusk Run: screenshots/ is missing beside main.ts');
+  process.exit(1);
 }
+cpSync(join(here, 'screenshots'), join(out, 'screenshots'), { recursive: true });
 
 // Caps the scorer applies: at most 4 screenshots of 256 KiB each, a bounded
 // game tree, and a dossier text budget.
